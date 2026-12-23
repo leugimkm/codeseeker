@@ -1,6 +1,6 @@
 # CodeSeeker
 
-Search code through a GitHub repo.
+Search source code across GitHub repositories directly from your terminal.
 
 ![GitHub](https://img.shields.io/github/license/leugimkm/codeseeker)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.0-4baaaa.svg)](./code_of_conduct.md)
@@ -20,30 +20,50 @@ Search code through a GitHub repo.
 `codeseeker` is a CLI tool that allows you to search for source code across
 GitHub repositories.
 
+## Requirements
+
+- Python 3.12 or later.
+- A GitHub personal access token with permission to search code.
+
+## Authentication
+
+CodeSeeker uses the GitHub REST API to search code repositories.
+
+A GitHub personal access token is required. Create a token in your GitHub
+Developer Settings and expose it via the `GITHUB_TOKEN` environment variable
+or inside a `.env` file in your working directory:
+
+```env
+GITHUB_TOKEN=your_github_token_here
+```
+
 ## Installation
 
 `codeseeker` is available on [PyPi](https://pypi.org/project/codeseeker/) (MIT license)
 and installation can be performed by running [pip](https://docs.python.org/es/3/installing/index.html):
+
 ```
 python -m pip install codeseeker
 ```
 
 To upgrade the package to the latest version:
+
 ```
 python -m pip install codeseeker --upgrade
 ```
 
 To delete the package:
+
 ```
 python -m pip uninstall codeseeker
 ```
 
 ## Command Line Usage
 
-The basic syntax for performing a search with `CodeSeeker` is:
+The basic syntax for performing a search with `codeseeker` is:
 
 ```sh
-codeseeker <keyword> [-r REPOSITORY] [-l LANGUAGE]
+codeseeker <keyword> [-r REPOSITORY] [-l LANGUAGE] [options]
 ```
 
 Where:
@@ -52,13 +72,18 @@ Where:
 - `-r REPOSITORY` (optional) specifies a GitHub repository in the format `owner/repo`.
 - `-l LANGUAGE` (optional) specifies the programming language to filter by.
 
-### Parameters
+### Parameters and Options
 
-|Parameter|Shorthand|Default value|Description|
-|---|---|---|---|
-|keyword|(required)|None|The term to search for in code files|
-|repository|`-r`|AyudaEnPython/Soluciones|The GitHub repository to search within|
-|language|`-d`|python|The programming language to filter by|
+| Flag      | Shorthand | Default                  | Description                                          |
+| --------- | --------- | ------------------------ | ---------------------------------------------------- |
+| `keyword` | `(none)`  | None                     | Keyword to search for in code files                  |
+| `--repo`  | `-r`      | AyudaEnPython/Soluciones | Target GitHub repository (owner/repo)                |
+| `--lang`  | `-l`      | python                   | Target programming language                          |
+| `--tag`   | `-t`      | path                     | Key used to extract file paths from search items     |
+| `--open`  | `-o`      | False                    | Open matched file URLs in the default web browser    |
+| `--save`  | `-s`      | False                    | Save matched file URLs to `results.txt`              |
+| `--links` | `-z`      | False                    | Print matched GitHub file URLs to the terminal       |
+| `--get`   | `-g`      | False                    | Download matched files into the `results/` directory |
 
 ## Example
 
@@ -121,9 +146,7 @@ or:
 
     > codeseeker --help
 
-
 ## Contribution
 
 If you'd like to contribute, fork the repository, commit your changes to main branch
-and send a pull request.
-Make sure you add yourself to authors.
+and send a pull request. Make sure you add yourself to authors.
