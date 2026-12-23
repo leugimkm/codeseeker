@@ -1,6 +1,37 @@
-[build-system]
-requires = [
-    "setuptools>=47.1.0",
-    "wheel"
+[project]
+name = "codeseeker"
+version = "0.1.0"
+description = "A CLI tool that allows you to search for source code across GitHub repositories."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Miguel Kanashiro", email = "leugimkm@systrien.com" }]
+keywords = ["code", "codeseeker", "github", "search"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Terminals",
 ]
-build-backend = "setuptools.build_meta"
+dependencies = ["python-dotenv>=1.2.4", "requests>=2.34.2"]
+
+[project.scripts]
+codeseeker = "codeseeker.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=9.2.0"]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+addopts = "-v"
+testpaths = ["tests"]

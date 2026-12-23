@@ -7,7 +7,7 @@ Search code through a GitHub repo.
 ![GitHub languages](https://img.shields.io/github/languages/top/leugimkm/codeseeker)
 ![GitHub repo size](https://img.shields.io/github/repo-size/leugimkm/codeseeker)
 ![Github last-commit](https://img.shields.io/github/last-commit/leugimkm/codeseeker)
-![maintenance](https://img.shields.io/maintenance/yes/2025)
+![maintenance](https://img.shields.io/maintenance/yes/2026)
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/leugimkm/codeseeker)
 ![PyPI - Format](https://img.shields.io/pypi/format/codeseeker)
 [![Downloads](https://pepy.tech/badge/codeseeker)](https://pepy.tech/project/codeseeker)
@@ -17,8 +17,8 @@ Search code through a GitHub repo.
     |   | | | | |-' `-. |-' |-' |<  |-' |
     `-' `-' `-^ `-' `-' `-' `-' ' ` `-' '
 
-`codeseeker` is simple tool to search for code on GitHub.
-By default it searches to the contents of the source code file.
+`codeseeker` is a CLI tool that allows you to search for source code across
+GitHub repositories.
 
 ## Installation
 

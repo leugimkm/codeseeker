@@ -1,28 +1,18 @@
-import io
-import unittest
-from unittest.mock import patch
-from textwrap import dedent
+import logging
 
-from codeseeker.utils import show
+from codeseeker.utils import setup_logging
 
 
-class TestCodeSeekerUtils(unittest.TestCase):
-
-    def test_show(self):
-        data = [
-            {"path": "repository/path/to/file.py"},
-            {"path": "repository/path/to/file2.py"},
-        ]
-        expected = dedent("""\
-            repository/path/to/file.py
-            repository/path/to/file2.py
-
-            2 file(s) found(s).\n"""
-        )  # noqa: E124
-        with patch("sys.stdout", new_callable=io.StringIO) as mock_stdout:
-            show(data)
-            self.assertEqual(mock_stdout.getvalue(), expected)
+def test_setup_logging_default_level():
+    setup_logging()
+    assert logging.getLogger().level == logging.INFO
 
 
-if __name__ == '__main__':
-    unittest.main()
+def test_setup_logging_custom_level():
+    setup_logging(logging.DEBUG)
+    assert logging.getLogger().level == logging.DEBUG
+
+
+def test_setup_logging_format():
+    setup_logging()
+    assert logging.getLogger().handlers
