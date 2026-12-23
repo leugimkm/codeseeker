@@ -22,14 +22,16 @@ classifiers = [
 ]
 dependencies = ["python-dotenv>=1.2.4", "requests>=2.34.2"]
 
+[project.urls]
+Homepage = "https://github.com/leugimkm/codeseeker"
+Issues = "https://github.com/leugimkm/codeseeker/issues"
+Repository = "https://github.com/leugimkm/codeseeker"
+
 [project.scripts]
 codeseeker = "codeseeker.__main__:main"
 
 [dependency-groups]
-dev = [
-    "pytest>=9.2.0",
-    "sphinx>=9.1.1",
-]
+dev = ["pytest>=9.2.0", "sphinx>=9.1.1"]
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
@@ -38,3 +40,6 @@ build-backend = "uv_build"
 [tool.pytest.ini_options]
 addopts = "-v"
 testpaths = ["tests"]
+
+[tool.uv]
+package = true
