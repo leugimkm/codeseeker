@@ -27,7 +27,8 @@ GitHub repositories.
 
 ## Authentication
 
-CodeSeeker uses the GitHub REST API to search code repositories.
+> [!IMPORTANT]
+> CodeSeeker uses the GitHub REST API to search code repositories.
 
 A GitHub personal access token is required. Create a token in your GitHub
 Developer Settings and expose it via the `GITHUB_TOKEN` environment variable
@@ -39,24 +40,31 @@ GITHUB_TOKEN=your_github_token_here
 
 ## Installation
 
-`codeseeker` is available on [PyPi](https://pypi.org/project/codeseeker/) (MIT license)
-and installation can be performed by running [pip](https://docs.python.org/es/3/installing/index.html):
+`codeseeker` is available on [PyPi](https://pypi.org/project/codeseeker/) (MIT license).
+Using a virtual environment is recommended to keep dependencies isolated.
 
-```
-python -m pip install codeseeker
-```
+### Using uv (recommended)
 
-To upgrade the package to the latest version:
-
-```
-python -m pip install codeseeker --upgrade
+```bash
+uv init --bare && uv add codeseeker
 ```
 
-To delete the package:
+> [!TIP]
+> Alternatively, install `codeseeker` as an isolated CLI tool (`uv tool install codeseeker`)
+> or run `codeseeker` directly in an ephemeral environment
+> (`uvx codeseeker [command] [arguments]`) without installing.
 
-```
-python -m pip uninstall codeseeker
-```
+### Using pip
+
+- Create a virtual environment: `python -m venv .venv`.
+- Activate the virtual environment:
+  - Linux/macOS: `source .venv/bin/activate`.
+  - Windows: `.venv\Scripts\activate`.
+- Then execute:
+
+  ```bash
+  python -m pip install codeseeker
+  ```
 
 ## Command Line Usage
 
@@ -140,13 +148,17 @@ You can also use it like this:
 
 Help command:
 
-    > codeseeker -h
+```bash
+codeseeker -h
+```
 
 or:
 
-    > codeseeker --help
+```bash
+codeseeker --help
+```
 
-## Contribution
+## Contributing
 
 If you'd like to contribute, fork the repository, commit your changes to main branch
 and send a pull request. Make sure you add yourself to authors.
