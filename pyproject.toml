@@ -26,7 +26,10 @@ dependencies = ["python-dotenv>=1.2.4", "requests>=2.34.2"]
 codeseeker = "codeseeker.__main__:main"
 
 [dependency-groups]
-dev = ["pytest>=9.2.0"]
+dev = [
+    "pytest>=9.2.0",
+    "sphinx>=9.1.1",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

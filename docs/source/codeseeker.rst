@@ -1,45 +1,18 @@
 codeseeker package
 ==================
 
+.. automodule:: codeseeker
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 Submodules
 ----------
 
-codeseeker.codeseeker module
-----------------------------
+.. toctree::
+   :maxdepth: 4
 
-.. automodule:: codeseeker.codeseeker
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-codeseeker.seeker module
-------------------------
-
-.. automodule:: codeseeker.seeker
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-codeseeker.utils module
------------------------
-
-.. automodule:: codeseeker.utils
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-codeseeker.validators module
-----------------------------
-
-.. automodule:: codeseeker.validators
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-Module contents
----------------
-
-.. automodule:: codeseeker
-   :members:
-   :undoc-members:
-   :show-inheritance:
+   codeseeker.actions
+   codeseeker.client
+   codeseeker.utils
+   codeseeker.validators
